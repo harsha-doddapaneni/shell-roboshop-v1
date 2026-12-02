@@ -31,5 +31,26 @@ do
         )
         r53_record="${domain_name}"
     fi
-    
+
+    # update R53 record
+    echo "Record: ${r53_record}"
+    aws route53 change-resource-record-sets \
+    --hosted-zone-id $hosted_zone_id \
+    --change-batch '{
+        "Changes": [
+            {
+                "Action": "UPSERT",
+                "ResourceRecordSet": {
+                    "Name": "'$r53_record'",
+                    "Type": "A",
+                    "TTL": 1,
+                    "ResourceRecords": [{"Value": "'$IP'"}]
+                }
+            }
+        ]
+    }'
+
+    echo "Updated R53 record for $instance"
 done
+
+#upsert the record in R53 for the creating and if not there it will create a new record. If the record is already there it will update the record with the new IP address.
