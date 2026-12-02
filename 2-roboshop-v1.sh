@@ -54,4 +54,4 @@ do
     echo "Updated R53 record for $instance"
 done
 
-#upsert the record in R53 for the creating and if not there it will create a new record. If the record is already there it will update the record with the new IP address.
+#Upsert the record in R53 for the creating and if not there it will create a new record. If the record is already there it will update the record with the new IP address.
